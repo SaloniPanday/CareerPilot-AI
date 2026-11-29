@@ -1,0 +1,17 @@
+node_modules/
+client/node_modules/
+server/node_modules/
+
+.env
+.env.*
+!.env.example
+
+client/dist/
+server/dist/
+
+*.log
+.vscode/
+.DS_Store
+Thumbs.db
+server/uploads/
+server/test_gemini.js
