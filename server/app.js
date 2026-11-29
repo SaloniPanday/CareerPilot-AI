@@ -11,7 +11,13 @@ const interviewResultRoutes = require("./routes/interviewResultRoutes");
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://careerpilot-ai-git-main-saloni-6352.vercel.app"
+  ],
+  credentials: true
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use("/api/auth", authRoutes);
