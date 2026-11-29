@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 function LearningRoadmap() {
   const [roadmap, setRoadmap] = useState(null);
 const [loading, setLoading] = useState(true);
@@ -50,7 +52,7 @@ useEffect(() => {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        "http://localhost:5000/api/ai/learning-roadmap",
+        `${API_URL}/api/ai/learning-roadmap`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

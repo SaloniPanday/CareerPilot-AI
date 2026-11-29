@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 const questionBank = {
   Technical: {
     Beginner: [
@@ -115,7 +117,7 @@ const InterviewQuestions = () => {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/ai/generate-questions",
+          `${API_URL}/api/ai/generate-questions`,
           {
             method: "POST",
             headers: {

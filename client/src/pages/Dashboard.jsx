@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 import {
   LineChart,
   Line,
@@ -35,17 +36,14 @@ const Dashboard = () => {
         return;
       }
 
-      const res = await axios.get(
-  "http://localhost:5000/api/resume/analyze",
-  {
-    params: {
-      role: role,
-    },
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  }
-);
+      const res = await axios.get(`${API_URL}/api/resume/analyze`, {
+        params: {
+          role: role,
+        },
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       setData(res.data);
       setError("");
@@ -79,7 +77,7 @@ const Dashboard = () => {
         const token = localStorage.getItem("token");
 
         const res = await axios.get(
-          "http://localhost:5000/api/interview-results/history",
+          `${API_URL}/api/interview-results/history`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -107,7 +105,7 @@ const Dashboard = () => {
         const token = localStorage.getItem("token");
 
         const res = await axios.get(
-          "http://localhost:5000/api/interview-results/analytics",
+          `${API_URL}/api/interview-results/analytics`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -149,15 +147,11 @@ const Dashboard = () => {
     try {
       const token = localStorage.getItem("token");
 
-      await axios.post(
-        "http://localhost:5000/api/resume/upload",
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      await axios.post(`${API_URL}/api/resume/upload`, formData, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       setUploadMsg("Resume uploaded successfully!");
       setLoading(true);

@@ -3,6 +3,8 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 const InterviewDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -28,7 +30,7 @@ const InterviewDetail = () => {
 
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/interview-results/${id}`,
+          `${API_URL}/api/interview-results/${id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

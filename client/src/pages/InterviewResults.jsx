@@ -2,6 +2,8 @@ import { jsPDF } from "jspdf";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
 function InterviewResults() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -45,7 +47,7 @@ function InterviewResults() {
       });
 
       try {
-        const response = await fetch("http://localhost:5000/api/ai/evaluate", {
+        const response = await fetch(`${API_URL}/api/ai/evaluate`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -178,7 +180,7 @@ function InterviewResults() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/interview-results/save",
+        `${API_URL}/api/interview-results/save`,
         {
           method: "POST",
           headers: {
