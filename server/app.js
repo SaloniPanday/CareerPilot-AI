@@ -14,8 +14,11 @@ const app = express();
 app.use(cors({
   origin: [
     "http://localhost:5173",
-    "https://careerpilot-ai-git-main-saloni-6352.vercel.app"
+    "https://careerpilot-ai-git-main-saloni-6352.vercel.app",
+    "https://careerpilot-ai-tau-hazel.vercel.app"
   ],
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true
 }));
 app.use(express.json());
